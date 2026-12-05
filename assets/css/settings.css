@@ -1,0 +1,26 @@
+.page-settings { background: var(--bg-2); }
+.settings { display: grid; grid-template-columns: 240px 1fr; gap: 36px; padding: 36px 0 0; align-items: start; }
+.set-nav { position: sticky; top: 90px; display: grid; gap: 4px; }
+.set-nav h1 { font-size: 2rem; margin-bottom: 12px; }
+.set-nav a { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; color: var(--ink-2); }
+.set-nav a:hover { background: var(--surface); }
+.set-nav a.on { background: var(--surface); border: 2px solid var(--edge); box-shadow: 2px 2px 0 var(--edge); color: var(--ink); padding: 8px 12px; }
+.set-nav .set-back { margin-top: 14px; color: var(--brand); }
+.set-main { display: grid; gap: 22px; }
+.set-card { padding: 26px; background: var(--surface); border: 2px solid var(--edge); border-radius: 20px; box-shadow: var(--pop); scroll-margin-top: 90px; }
+.set-card h2 { font-size: 1.5rem; } .set-sub { color: var(--muted); margin: 4px 0 20px; }
+.field { margin-top: 20px; } .field > label:first-child, .field label.l { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 6px; font-size: .92rem; }
+.field.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.input-row { display: flex; gap: 8px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
+.test-result { font-weight: 700; font-size: .92rem; } .test-result.ok { color: var(--ok); } .test-result.bad { color: var(--bad); }
+
+.provider-pick, .level-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.prov-card, .level-card { position: relative; text-align: left; display: grid; gap: 6px; align-content: start; padding: 16px; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; transition: .12s; }
+.prov-card:hover, .level-card:hover { border-color: var(--brand-2); }
+.prov-card.on, .level-card.on { border-color: var(--edge); background: var(--lav); box-shadow: 3px 3px 0 var(--edge); }
+.prov-card strong, .level-card strong { font-family: var(--display); font-size: 1.1rem; }
+.prov-card small, .level-card small { color: var(--ink-2); line-height: 1.35; }
+.key-state { font-size: .8rem; font-weight: 800; color: var(--muted); } .key-state.has { color: var(--ok); }
+.level-card i { font-size: 1.5rem; color: var(--brand); }
+@media (max-width: 900px) { .settings { grid-template-columns: 1fr; } .set-nav { position: static; grid-auto-flow: column; overflow-x: auto; } .set-nav h1 { display: none; } .provider-pick, .level-pick, .field.two { grid-template-columns: 1fr; } }

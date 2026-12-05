@@ -1,0 +1,7 @@
+# runtime files created by PHP
+data/ratelimit.json
+data/stats.json
+*.log
+.DS_Store
+.env
+node_modules/

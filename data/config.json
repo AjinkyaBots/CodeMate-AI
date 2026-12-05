@@ -1,0 +1,139 @@
+{
+  "app": {
+    "name": "CodeMate AI",
+    "tagline": "Your friendly AI code buddy",
+    "version": "1.0.0",
+    "repo": "https://github.com/your-username/codemate-ai"
+  },
+  "limits": {
+    "max_code_chars": 60000,
+    "max_prompt_chars": 2000,
+    "rate_limit_per_minute": 20,
+    "request_timeout_seconds": 120,
+    "max_output_tokens": 12000
+  },
+  "levels": {
+    "beginner": { "label": "Beginner", "icon": "bi-emoji-smile", "desc": "Plain words, no jargon, tiny examples.", "style": "Explain like the reader is new to programming. Use plain everyday words, avoid jargon (or define it in a few words) and use short sentences." },
+    "intermediate": { "label": "Intermediate", "icon": "bi-lightning-charge", "desc": "Clear and practical, light terminology.", "style": "Explain for a developer with some experience. Be clear and practical, use normal programming terms without over-explaining." },
+    "expert": { "label": "Expert", "icon": "bi-cpu", "desc": "Short, precise and technical.", "style": "Explain for a senior engineer. Be concise and precise, mention trade-offs, complexity and edge cases where relevant." }
+  },
+  "providers": {
+    "gemini": {
+      "label": "Google Gemini",
+      "short": "Gemini",
+      "logo": "assets/img/gemini.svg",
+      "color": "#4f8bff",
+      "key_url": "https://aistudio.google.com/apikey",
+      "key_hint": "AIza...",
+      "blurb": "Fast and has a generous free tier. Great for getting started.",
+      "default_model": "gemini-2.5-flash",
+      "models": [
+        { "id": "gemini-2.5-flash", "label": "Gemini 2.5 Flash (fast)" },
+        { "id": "gemini-2.5-pro", "label": "Gemini 2.5 Pro (smartest)" },
+        { "id": "gemini-2.5-flash-lite", "label": "Gemini 2.5 Flash-Lite (cheapest)" }
+      ]
+    },
+    "openai": {
+      "label": "OpenAI ChatGPT",
+      "short": "ChatGPT",
+      "logo": "assets/img/openai.svg",
+      "color": "#10a37f",
+      "key_url": "https://platform.openai.com/api-keys",
+      "key_hint": "sk-...",
+      "blurb": "The GPT family. Strong all-rounder for code tasks.",
+      "default_model": "gpt-4.1-mini",
+      "models": [
+        { "id": "gpt-4.1-mini", "label": "GPT-4.1 mini (fast)" },
+        { "id": "gpt-4.1", "label": "GPT-4.1 (smart)" },
+        { "id": "gpt-4o-mini", "label": "GPT-4o mini (cheap)" }
+      ]
+    },
+    "claude": {
+      "label": "Anthropic Claude",
+      "short": "Claude",
+      "logo": "assets/img/claude.svg",
+      "color": "#d97757",
+      "key_url": "https://console.anthropic.com/settings/keys",
+      "key_hint": "sk-ant-...",
+      "blurb": "Careful reasoning and very good at reading and fixing code.",
+      "default_model": "claude-sonnet-5-5",
+      "models": [
+        { "id": "claude-sonnet-5-5", "label": "Claude Sonnet 5.5 (balanced)" },
+        { "id": "claude-haiku-5-5", "label": "Claude Haiku 5.5 (fast)" },
+        { "id": "claude-opus-5-5", "label": "Claude Opus 5.5 (smartest)" }
+      ]
+    }
+  },
+  "tools": {
+    "syntax": {
+      "label": "Syntax Check", "icon": "bi-spellcheck", "group": "analyze", "kind": "report",
+      "desc": "Find syntax errors and typos that stop the code from running.",
+      "instruction": "Check ONLY for syntax errors, typos, missing brackets/quotes/semicolons, invalid keywords and anything that would stop this code from parsing or compiling. Do not report style issues. If the syntax is valid, return an empty issues list and a high score."
+    },
+    "debug": {
+      "label": "Debug", "icon": "bi-bug", "group": "analyze", "kind": "report",
+      "desc": "Hunt for bugs, wrong logic and crashes waiting to happen.",
+      "instruction": "Act as a careful debugger. Find runtime errors, logic bugs, off-by-one errors, null/undefined access, wrong conditions, unhandled edge cases, resource leaks and race conditions. For each bug explain what input or situation would trigger it."
+    },
+    "security": {
+      "label": "Security Scan", "icon": "bi-shield-lock", "group": "analyze", "kind": "report",
+      "desc": "Spot vulnerabilities like injection, XSS and leaked secrets.",
+      "instruction": "Act as a security reviewer. Look for injection (SQL, command, template), XSS, insecure deserialization, path traversal, hard-coded secrets, weak crypto or randomness, missing validation, unsafe eval/exec, insecure defaults and dangerous dependencies. Mention the likely attack in simple words. Use category 'security' for these."
+    },
+    "rate": {
+      "label": "Rate Code", "icon": "bi-star", "group": "analyze", "kind": "report",
+      "desc": "Get an overall quality score with a full breakdown.",
+      "instruction": "Review the code across everything: correctness, security, performance, readability and maintainability. Give honest scores for each category and an overall score, list the most important issues (max 12) and mention what is done well."
+    },
+    "optimize": {
+      "label": "Optimize", "icon": "bi-speedometer2", "group": "improve", "kind": "code", "output": "replace",
+      "desc": "Make the code faster and lighter without changing behaviour.",
+      "instruction": "Optimize the code for speed and memory usage without changing its behaviour. Prefer better algorithms, remove repeated work, avoid needless allocations. Keep the same public API."
+    },
+    "structure": {
+      "label": "Restructure", "icon": "bi-diagram-3", "group": "improve", "kind": "code", "output": "replace",
+      "desc": "Clean layout, naming and structure so it is easy to read.",
+      "instruction": "Restructure the code for readability and maintainability: clear names, small focused functions, consistent formatting, remove dead code and duplication, sensible ordering. Do not change behaviour."
+    },
+    "repair": {
+      "label": "Repair", "icon": "bi-tools", "group": "improve", "kind": "code", "output": "replace",
+      "desc": "Fix every syntax error and bug it can find automatically.",
+      "instruction": "Repair the code: fix all syntax errors, bugs and security weaknesses you can find while keeping the original intent and structure as much as possible. List each fix in the changes array."
+    },
+    "amplify": {
+      "label": "Amplify", "icon": "bi-rocket-takeoff", "group": "improve", "kind": "code", "output": "replace",
+      "desc": "Level it up with validation, error handling and best practices.",
+      "instruction": "Amplify the code into a production-ready version: add input validation, proper error handling, edge-case handling, safe defaults, helpful comments/docs and modern best practices. Keep the behaviour of the original working."
+    },
+    "comments": {
+      "label": "Add Comments", "icon": "bi-chat-square-quote", "group": "ai", "kind": "code", "output": "replace",
+      "desc": "Document the code with clear, useful comments.",
+      "instruction": "Add clear, useful documentation comments (docblocks/docstrings) and short inline comments only where logic is not obvious. Do NOT change any executable code."
+    },
+    "tests": {
+      "label": "Write Tests", "icon": "bi-clipboard2-check", "group": "ai", "kind": "code", "output": "newfile",
+      "desc": "Generate unit tests in a new file.",
+      "instruction": "Write a complete unit test file for the given code using the most common test framework for this language. Cover normal cases, edge cases and error cases. Put the tests in the 'code' field and suggest a file name in 'filename'."
+    },
+    "convert": {
+      "label": "Convert", "icon": "bi-translate", "group": "ai", "kind": "code", "output": "newfile", "needs": "target_language",
+      "desc": "Translate the code into another programming language.",
+      "instruction": "Convert the code to the target language idiomatically (not line by line). Keep behaviour identical, use the target language's standard library and conventions. Suggest a file name with the right extension in 'filename'."
+    },
+    "explain": {
+      "label": "Explain", "icon": "bi-lightbulb", "group": "ai", "kind": "answer",
+      "desc": "Understand what the code does, step by step.",
+      "instruction": "Explain what this code does. Start with a one-sentence summary, then walk through it step by step, then mention anything surprising or risky. Use short markdown sections and bullet points."
+    },
+    "edit": {
+      "label": "AI Edit", "icon": "bi-stars", "group": "hidden", "kind": "code", "output": "replace", "hidden": true,
+      "desc": "Edit code using your own instruction.",
+      "instruction": "Edit the code exactly as the user's instruction says. Change only what is needed and keep the rest identical."
+    },
+    "ask": {
+      "label": "Ask", "icon": "bi-chat-dots", "group": "hidden", "kind": "answer", "hidden": true,
+      "desc": "Ask a question about the code.",
+      "instruction": "Answer the user's question about this code. Be accurate and concise. Use short markdown and code blocks when helpful."
+    }
+  }
+}
